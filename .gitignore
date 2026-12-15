@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Run outputs (keep the folder itself)
+runs/*
+!runs/.gitkeep
+
+# Webots
+worlds/.*.wbproj
+worlds/.*.jpg
+
+# Editors / OS
+.vscode/
+.idea/
+Thumbs.db

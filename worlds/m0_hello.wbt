@@ -1,0 +1,31 @@
+#VRML_SIM R2027a utf8
+# M0 smoke-test world: a Mavic 2 Pro on a plain floor, driven by an extern controller.
+# Replace the Floor with the aerial-imagery ground plane in M1/M2 (FR-1).
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2027a/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2027a/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2027a/projects/objects/floors/protos/Floor.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2027a/projects/robots/dji/mavic/protos/Mavic2Pro.proto"
+
+WorldInfo {
+  info [
+    "gnss-denied-nav M0 smoke test"
+  ]
+  basicTimeStep 8
+}
+Viewpoint {
+  orientation 0 1 0 0.35
+  position -8 0 4
+  follow "Mavic 2 PRO"
+}
+TexturedBackground {
+}
+TexturedBackgroundLight {
+}
+Floor {
+  size 400 400
+}
+Mavic2Pro {
+  translation 0 0 0.1
+  controller "<extern>"
+}
