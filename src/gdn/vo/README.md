@@ -1,6 +1,6 @@
 # vo/
 
-Visual odometry from the nadir camera. FR-13 – FR-16. Milestone M4.
+Visual odometry from the nadir camera. FR-13 – FR-16. Milestone M6.
 
 **You'll write:** feature detection + tracking (Shi-Tomasi + LK or ORB), RANSAC
 homography/affine, pixel flow → metric velocity using rangefinder altitude + intrinsics,

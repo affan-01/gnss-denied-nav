@@ -1,6 +1,6 @@
 # estimator/
 
-The EKF. FR-21 – FR-25. Milestones M3 → M6.
+The EKF. FR-21 – FR-25. Milestones M5 → M8.
 
 **You'll write:** state [p(3), v(3), yaw] (+ accel bias as stretch), IMU-driven prediction,
 updates for GPS / VO velocity / map-match position / rangefinder altitude / compass yaw,
