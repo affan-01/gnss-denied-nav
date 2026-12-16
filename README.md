@@ -1,13 +1,18 @@
 # gnss-denied-nav
 
-A simulated quadcopter (Webots Mavic 2 Pro) that keeps navigating after GPS is lost. It
-fuses IMU, visual odometry and map matching in an EKF. The full spec is in [SPEC.md](SPEC.md).
+A simulated quadcopter (Webots Mavic 2 Pro) that flies through a course of gates and keeps
+going after GPS is lost. A forward camera detects the gates with classical OpenCV (colour
+segmentation, quad fitting, `solvePnP`). Without GPS, position comes from an EKF that fuses
+IMU, visual odometry, map matching and the detected gates as landmarks. The full spec is in
+[SPEC.md](SPEC.md).
 
-**Status:** M0 (setup).
+**Main mission:** pass every gate, in order, after GPS loss (scenario G2).
+**Status:** M0 (setup). Spec v0.3. Next: M1 (hover and waypoints on GPS), then M3 (gate detection).
 
 ## Layout
 
 See SPEC §12. Each package in `src/gdn/` has a short README that says what goes in it.
+Gate detection, pose estimation and gate guidance live in `src/gdn/gates/`.
 `controllers/` holds thin Webots entry points only. The logic lives in `src/gdn/`.
 
 ## M0 setup (Windows 11, PowerShell)
@@ -49,7 +54,8 @@ CI (`.github/workflows/ci.yml`) runs ruff, black and pytest on Windows.
 - [x] Webots installed (R2027a, D:\Projects\Webots)
 - [x] `pytest` passes in `.venv`
 - [x] `run_extern.ps1` prints `in venv : True` and `extern controller OK`
-- [ ] Repo on GitHub, CI green
+- [x] Repo on GitHub
+- [ ] CI green
 - [ ] (Risk check, SPEC §13) Decide on aerial imagery (Q1) and check ORB feature counts on a sample tile
 
 ## Guardrails already in place
