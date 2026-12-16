@@ -1,0 +1,18 @@
+# M1 step 2: fly a 20 m square at 10 m altitude on GPS. Matches the markers in worlds/m1_waypoints.wbt.
+name: m1_square
+seed: 0
+mode: waypoints
+nav_source: gps
+start:
+  xy: [0.0, 0.0]
+  yaw: 0.0
+altitude: 10.0
+waypoints:        # x east, y north (m). z is taken from `altitude`.
+  - [20.0, 0.0]
+  - [20.0, 20.0]
+  - [0.0, 20.0]
+  - [0.0, 0.0]
+cruise_speed: 3.0       # m/s
+acceptance_radius: 1.0  # m
+timeout: 180.0
+control: {}             # gain overrides go here, e.g. {alt_vel_kp: 12.0}

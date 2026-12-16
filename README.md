@@ -7,13 +7,43 @@ IMU, visual odometry, map matching and the detected gates as landmarks. The full
 [SPEC.md](SPEC.md).
 
 **Main mission:** pass every gate, in order, after GPS loss (scenario G2).
-**Status:** M0 (setup). Spec v0.3. Next: M1 (hover and waypoints on GPS), then M3 (gate detection).
+**Status:** M0 done. M1 (hover and waypoints on GPS) in progress: glue and stubs are in place, the controller core is yours to write. Then M3 (gate detection).
 
 ## Layout
 
 See SPEC §12. Each package in `src/gdn/` has a short README that says what goes in it.
 Gate detection, pose estimation and gate guidance live in `src/gdn/gates/`.
 `controllers/` holds thin Webots entry points only. The logic lives in `src/gdn/`.
+
+## M1 workflow: hover and waypoints on GPS
+
+The glue is written (sensor/motor adapters, flight loop, scenario files, world). You implement
+the stubs. Each stub raises `NotImplementedError` and has a test in `tests/` marked
+`xfail` (the `todo_stub` marker). Implement, run `pytest`, then delete the marker.
+
+| Step | Implement | Check with |
+|---|---|---|
+| 1 | `common/frames.py`: `wrap_angle`, `rpy_to_matrix` | `pytest tests/test_frames.py` |
+| 2 | `control/pid.py`: `PID` | `pytest tests/test_pid.py` |
+| 3 | `control/mixer.py`: `mix` | `pytest tests/test_mixer.py` |
+| 4 | `control/loops.py`: `AltitudeController`, `AttitudeController` | fly `m1_hover` with `horizontal_enabled: false` |
+| 5 | `control/loops.py`: `HorizontalController` | fly `m1_hover` with horizontal on |
+| 6 | `guidance/waypoints.py`: `WaypointFollower` | `pytest tests/test_waypoints.py`, then fly `m1_square` |
+
+Fly it (world open in Webots first):
+```powershell
+# open worlds\m1_waypoints.wbt in Webots, then:
+.\scripts\run_extern.ps1 controllers\m1_waypoints\m1_waypoints.py -Scenario configs\scenarios\m1_hover.yaml
+.\scripts\run_extern.ps1 controllers\m1_waypoints\m1_waypoints.py -Scenario configs\scenarios\m1_square.yaml
+```
+To test altitude alone, put `control: {horizontal_enabled: false}` in the scenario YAML.
+Gains live in `control/params.py` and can be overridden per scenario under `control:`.
+
+**Not yet verified in the simulator:** propeller spin signs (`control/actuators.py`), the yaw sign
+in the mixer, the `InertialUnit` sign conventions, and the default gains. Treat the first flights
+as part of the work.
+
+M1 is done when the Mavic flies `m1_square` on GPS with your own cascade (SPEC §10).
 
 ## M0 setup (Windows 11, PowerShell)
 

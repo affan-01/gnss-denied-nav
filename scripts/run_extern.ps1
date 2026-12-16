@@ -2,9 +2,11 @@
 # Usage (from repo root, with the world already open in Webots):
 #   .\scripts\run_extern.ps1                       # runs controllers\m0_hello\m0_hello.py
 #   .\scripts\run_extern.ps1 controllers\foo\foo.py
+#   .\scripts\run_extern.ps1 controllers\m1_waypoints\m1_waypoints.py -Scenario configs\scenarios\m1_square.yaml
 param(
     [string]$Controller = "controllers\m0_hello\m0_hello.py",
-    [string]$RobotName = ""
+    [string]$RobotName = "",
+    [string]$Scenario = ""   # scenario YAML for controllers that read GDN_SCENARIO
 )
 
 $ErrorActionPreference = "Stop"
@@ -30,6 +32,8 @@ Write-Host "using $launcher (WEBOTS_HOME=$env:WEBOTS_HOME)"
 $venvScripts = Join-Path $repo ".venv\Scripts"
 if (-not (Test-Path $venvScripts)) { throw "No .venv found. Create it first (see README)." }
 $env:PATH = "$venvScripts;$env:PATH"
+
+if ($Scenario) { $env:GDN_SCENARIO = (Resolve-Path (Join-Path $repo $Scenario)).Path }
 
 $cliArgs = @()
 if ($RobotName) { $cliArgs += "--robot-name=$RobotName" }

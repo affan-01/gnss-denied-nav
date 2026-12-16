@@ -1,0 +1,12 @@
+# M1 step 1: take off to 10 m and hold position. Use this to tune altitude + attitude first.
+name: m1_hover
+seed: 0
+mode: hover
+nav_source: gps
+start:
+  xy: [0.0, 0.0]
+  yaw: 0.0
+altitude: 10.0
+hover_duration: 30.0
+timeout: 90.0
+control: {}

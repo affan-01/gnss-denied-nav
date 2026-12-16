@@ -1,0 +1,79 @@
+#VRML_SIM R2027a utf8
+# M1 world: Mavic 2 Pro on a plain floor with orange markers on the m1_square waypoints.
+# Replace the Floor with the aerial-imagery ground plane later (FR-1).
+# Waypoints (ENU, metres): (20,0) (20,20) (0,20) (0,0). Keep in sync with configs/scenarios/m1_square.yaml.
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2027a/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2027a/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2027a/projects/objects/floors/protos/Floor.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2027a/projects/robots/dji/mavic/protos/Mavic2Pro.proto"
+
+WorldInfo {
+  info [
+    "gnss-denied-nav M1: hover and waypoints on GPS"
+  ]
+  basicTimeStep 8
+}
+Viewpoint {
+  orientation -0.25 0.25 0.94 1.7
+  position 45 -35 30
+}
+TexturedBackground {
+}
+TexturedBackgroundLight {
+}
+Floor {
+  size 400 400
+}
+DEF WP1 Solid {
+  translation 20 0 0.05
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 1 0.5 0
+        metalness 0
+      }
+      geometry Cylinder {
+        height 0.1
+        radius 0.6
+      }
+    }
+  ]
+  name "wp1"
+}
+DEF WP2 Solid {
+  translation 20 20 0.05
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 1 0.5 0
+        metalness 0
+      }
+      geometry Cylinder {
+        height 0.1
+        radius 0.6
+      }
+    }
+  ]
+  name "wp2"
+}
+DEF WP3 Solid {
+  translation 0 20 0.05
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 1 0.5 0
+        metalness 0
+      }
+      geometry Cylinder {
+        height 0.1
+        radius 0.6
+      }
+    }
+  ]
+  name "wp3"
+}
+Mavic2Pro {
+  translation 0 0 0.1
+  controller "<extern>"
+}
